@@ -1,0 +1,54 @@
+[
+  {
+    "id": "q1",
+    "text": "Qual é seu nome?"
+  },
+  {
+    "id": "q2",
+    "text": "Qual é seu Discord (Exemplo: gustavo.s2)?"
+  },
+  {
+    "id": "q3",
+    "text": "Idade e disponibilidade diária (horas)?"
+  },
+  {
+    "id": "q4",
+    "text": "Experiência anterior como Staff em RP? Descreva."
+  },
+  {
+    "id": "q5",
+    "text": "Por que deseja fazer parte da Staff?"
+  },
+  {
+    "id": "q6",
+    "text": "Como lida com conflitos entre jogadores?"
+  },
+  {
+    "id": "q7",
+    "text": "Conhecimento das regras do servidor? Cite exemplos."
+  },
+  {
+    "id": "q8",
+    "text": "Cenário: abuso de mecânica. Como você agiria?"
+  },
+  {
+    "id": "q9",
+    "text": "Cenário: denúncia sem provas. Como proceder?"
+  },
+  {
+    "id": "q10",
+    "text": "Disponibilidade em finais de semana?"
+  },
+  {
+    "id": "q11",
+    "text": "Ferramentas que domina (ex.: logs, mod menus)?"
+  },
+  {
+    "id": "q12",
+    "text": "Conte-nos algo que o destaque positivamente."
+  },
+  {
+    "id": "q13",
+    "text": "E-mail para contato e status da candidatura."
+  }
+]

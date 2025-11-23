@@ -1,0 +1,110 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Status da Candidatura - Edital Staff</title>
+  <link rel="stylesheet" href="/css/styles.css" />
+</head>
+<body>
+  <header class="header">
+    <div class="container header-inner">
+      <img class="logo-img" src="/img/tiete.png" alt="Servidor RP" />
+    </div>
+    <div class="container">
+      <nav>
+        <a href="/" class="nav-link">Home</a>
+      </nav>
+    </div>
+  </header>
+
+  <section class="status-section animated-outline">
+    <div class="container">
+      <h2 class="section-title">Status da sua candidatura</h2>
+      <% if (status) { %>
+        <div class="dashboard animated-border">
+          <div class="status-header">
+            <p class="status-pill">Seu status atual: <span><%= statusLabel %></span></p>
+            <% if (status === 'recusada' && typeof cooldownMinutesLeft !== 'undefined' && cooldownMinutesLeft > 0) { %>
+              <p class="status-pill cooldown-pill">Novo envio liberado em <%= cooldownMinutesLeft %> min.</p>
+            <% } %>
+          </div>
+
+          <% const stageIdx = (status === 'aprovada' || status === 'recusada') ? 3 : (status === 'pre_aprovado' ? 2 : (status === 'em_analise' ? 1 : 0)); %>
+          <div id="status-timeline" class="timeline mini timeline-frame" aria-label="Timeline da candidatura">
+            <div class="timeline-track">
+              <div class="timeline-item">
+                <div class="timeline-node <%= stageIdx === 0 ? 'current' : 'done' %>"></div>
+                <div class="timeline-label <%= stageIdx === 0 ? 'current' : 'done' %>">
+                  <svg class="timeline-icon" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+                    <path d="M4 12l6 6L20 8" stroke="currentColor" stroke-width="1.5"/>
+                  </svg>
+                  <span>Candidatura Enviada</span>
+                </div>
+              </div>
+              <div class="timeline-connector <%= stageIdx >= 1 ? '' : 'future' %>"></div>
+              <div class="timeline-item">
+                <div class="timeline-node <%= stageIdx > 1 ? 'done' : (stageIdx === 1 ? 'current' : '') %>"></div>
+                <div class="timeline-label <%= stageIdx > 1 ? 'done' : (stageIdx === 1 ? 'current' : '') %>">
+                  <svg class="timeline-icon" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+                    <path d="M12 5v14M5 12h14" stroke="currentColor" stroke-width="1.5"/>
+                  </svg>
+                  <span>Em Análise</span>
+                </div>
+              </div>
+              <div class="timeline-connector <%= stageIdx >= 2 ? '' : 'future' %>"></div>
+              <div class="timeline-item">
+                <div class="timeline-node <%= stageIdx > 2 ? 'done' : (stageIdx === 2 ? 'current' : '') %>"></div>
+                <div class="timeline-label <%= stageIdx > 2 ? 'done' : (stageIdx === 2 ? 'current' : '') %>">
+                  <svg class="timeline-icon" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+                    <path d="M5 13l4 4L19 7" stroke="currentColor" stroke-width="1.5"/>
+                  </svg>
+                  <span>Pré-Aprovado</span>
+                </div>
+              </div>
+              <div class="timeline-connector <%= stageIdx >= 3 ? '' : 'future' %>"></div>
+              <div class="timeline-item">
+                <div class="timeline-node <%= stageIdx === 3 ? 'current' : '' %> <%= stageIdx > 3 ? 'done' : '' %>"></div>
+                <div class="timeline-label <%= stageIdx === 3 ? 'current' : '' %> <%= stageIdx > 3 ? 'done' : '' %>">
+                  <svg class="timeline-icon" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+                    <path d="M12 3l7 7-7 7-7-7 7-7z" stroke="currentColor" stroke-width="1.5"/>
+                  </svg>
+                  <span><%= status === 'aprovada' ? 'Aprovado' : (status === 'recusada' ? 'Reprovado' : 'Resultado Final') %></span>
+                </div>
+              </div>
+              </div>
+            </div>
+          </div>
+
+          <p class="muted">Email vinculado: <%= email || 'Não disponível' %></p>
+
+          <% if (status === 'aprovada') { %>
+            <div class="approve-msg">
+              <strong>Parabéns!</strong> Sua candidatura foi aprovada.
+              <p>Entre em contato via ticket em nosso Discord para prosseguir com o processo.</p>
+            </div>
+          <% } %>
+
+          <% if (status === 'recusada') { %>
+            <div class="reject-msg">
+              <strong>Motivo da reprovação:</strong> <span class="mono"><%= decision_reason || 'Não informado' %></span>
+            </div>
+          <% } %>
+        </div>
+      <% } else if (notFound) { %>
+        <p class="error">Candidatura não encontrada para o identificador salvo.</p>
+        <p>Se você apagou cookies, envie novamente para registrar um novo status.</p>
+      <% } else { %>
+        <p class="muted">Sem candidatura vinculada. Faça o envio para acompanhar aqui.</p>
+      <% } %>
+    </div>
+  </section>
+
+  <footer class="footer">
+    <div class="container">
+      <p>© <%= new Date().getFullYear() %> Comunidade RP</p>
+    </div>
+  </footer>
+  <script src="/js/main.js"></script>
+</body>
+</html>

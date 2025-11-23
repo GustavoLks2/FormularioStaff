@@ -1,0 +1,138 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Admin - Candidaturas</title>
+  <link rel="stylesheet" href="/css/styles.css" />
+</head>
+<body>
+  <header class="header">
+    <div class="container">
+      <img class="logo-img" src="/img/tiete.png" alt="Servidor RP" />
+      <nav>
+        <a href="/admin/questions" class="nav-link">Editar Perguntas</a>
+        <a href="/admin/logout" class="nav-link">Sair</a>
+      </nav>
+    </div>
+  </header>
+
+  <section class="admin-section animated-outline">
+    <div class="container">
+      <h2 class="section-title">Candidaturas Recebidas</h2>
+      <% if (typeof query !== 'undefined' && query && query.reset === '1') { %>
+        <div class="approve-msg flash-8s">Todas as candidaturas foram resetadas com sucesso.</div>
+      <% } %>
+      <form action="/admin/aplicativos/reiniciar" method="post" style="margin: 12px 0;">
+        <button class="btn-danger" id="resetAllBtn" type="submit">Resetar todas as candidaturas</button>
+      </form>
+      <div class="table">
+        <div class="table-header">
+          <div>ID</div>
+          <div>Nome</div>
+          <div>Email</div>
+          <div>Status</div>
+          <div>Ações</div>
+        </div>
+        <% applications.forEach(function(app){ %>
+          <div class="table-row">
+            <div class="mono"><%= app.id %></div>
+            <div><%= app.name %></div>
+            <div><%= app.email %></div>
+            <div><span class="status-pill"><%= app.status %></span></div>
+            <div class="actions">
+              <form action="/admin/application/<%= app.id %>/preapprove" method="post" style="display:inline;">
+                <button class="btn-secondary">Pré-aprovar</button>
+              </form>
+              <form action="/admin/application/<%= app.id %>/approve" method="post" style="display:inline;">
+                <button class="btn-secondary">Aprovar</button>
+              </form>
+              <button class="btn-danger reject-btn" data-appid="<%= app.id %>">Recusar</button>
+            </div>
+          </div>
+          <details class="answers">
+            <summary>Ver respostas</summary>
+            <% const a = JSON.parse(app.answers || '{}'); %>
+            <ul>
+              <% var qs = ((typeof questions !== 'undefined' && Array.isArray(questions)) ? questions : ((typeof perguntas !== 'undefined' && Array.isArray(perguntas)) ? perguntas : null)); %>
+              <% if (qs) { %>
+                <% qs.forEach(function(q){ %>
+                  <% const val = a[q.id]; %>
+                  <% if (val) { %>
+                    <li><strong><%= q.text %>:</strong> <%= val %></li>
+                  <% } %>
+                <% }) %>
+              <% } else { %>
+                <% function labelFor(k){
+                     try {
+                       if (typeof questions !== 'undefined' && Array.isArray(questions)) {
+                         var item = questions.find(function(it){ return it.id === k; });
+                         return item ? item.text : k;
+                       }
+                       if (typeof perguntas !== 'undefined' && Array.isArray(perguntas)) {
+                         var item2 = perguntas.find(function(it){ return it.id === k; });
+                         return item2 ? item2.text : k;
+                       }
+                     } catch(e) {}
+                     return k;
+                   }
+                   Object.keys(a).forEach(function(k){ %>
+                  <li><strong><%= labelFor(k) %>:</strong> <%= a[k] %></li>
+                <% }) %>
+              <% } %>
+            </ul>
+            <% if (app.status === 'recusada' && app.decision_reason) { %>
+              <p class="reject-msg"><strong>Justificativa:</strong> <%= app.decision_reason %></p>
+            <% } %>
+          </details>
+        <% }) %>
+      </div>
+    </div>
+  </section>
+  <!-- Modal de reprovação -->
+  <div class="modal-overlay" id="rejectOverlay">
+    <div class="modal">
+      <h3>Reprovar candidatura</h3>
+      <p>Explique o motivo da reprovação. O candidato verá esta justificativa em seu painel.</p>
+      <form id="rejectForm" method="post">
+        <input type="hidden" id="rejectAction" name="action" value="reject" />
+        <textarea id="rejectReason" name="reason" rows="4" placeholder="Justificativa (obrigatória)" required></textarea>
+        <div class="modal-actions">
+          <button type="button" class="close" id="rejectCancel">Cancelar</button>
+          <button type="submit" class="btn-danger">Confirmar reprovação</button>
+        </div>
+      </form>
+    </div>
+  </div>
+  <script>
+    (function(){
+      const overlay = document.getElementById('rejectOverlay');
+      const form = document.getElementById('rejectForm');
+      const reason = document.getElementById('rejectReason');
+      const cancel = document.getElementById('rejectCancel');
+      const resetBtn = document.getElementById('resetAllBtn');
+      let currentId = null;
+      document.querySelectorAll('.reject-btn').forEach(btn => {
+        btn.addEventListener('click', () => {
+          currentId = btn.getAttribute('data-appid');
+          form.setAttribute('action', `/admin/application/${currentId}/reject`);
+          overlay.style.display = 'flex';
+          reason.value = '';
+          reason.focus();
+        });
+      });
+      cancel.addEventListener('click', () => {
+        overlay.style.display = 'none';
+      });
+      if (resetBtn) {
+        resetBtn.addEventListener('click', (e) => {
+          const ok = confirm('Tem certeza que deseja resetar TODAS as candidaturas? Esta ação não pode ser desfeita.');
+          if (!ok) {
+            e.preventDefault();
+          }
+        });
+      }
+    })();
+  </script>
+</body>
+</html>

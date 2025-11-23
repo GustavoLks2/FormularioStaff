@@ -1,0 +1,37 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Admin - Editar Perguntas</title>
+  <link rel="stylesheet" href="/css/styles.css" />
+</head>
+<body>
+  <header class="header">
+    <div class="container">
+      <h1 class="logo">Editar Perguntas</h1>
+      <nav>
+        <a href="/admin" class="nav-link">Voltar</a>
+      </nav>
+    </div>
+  </header>
+
+  <section class="form-section animated-outline">
+    <div class="container">
+      <h2 class="section-title">Perguntas do Formulário</h2>
+      <form action="/admin/questions" method="post" class="rp-form">
+        <% questions.forEach(function(q){ %>
+          <div class="form-group animated-border">
+            <label for="q_<%= q.id %>">Texto da pergunta (<%= q.id %>)</label>
+            <input type="text" id="q_<%= q.id %>" name="q_<%= q.id %>" value="<%= q.text %>" />
+          </div>
+        <% }) %>
+
+        <div class="form-actions">
+          <button type="submit" class="btn-cta">Salvar alterações</button>
+        </div>
+      </form>
+    </div>
+  </section>
+</body>
+</html>

@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Formulário de Candidatura - Edital Staff</title>
+  <link rel="stylesheet" href="/css/styles.css" />
+</head>
+<body>
+  <header class="header">
+    <div class="container header-inner">
+      <img class="logo-img" src="/img/tiete.png" alt="Servidor RP" />
+    </div>
+    <div class="container">
+      <nav>
+        <a href="/" class="nav-link">Home</a>
+        <a href="/status" class="nav-link">Verificar Status</a>
+      </nav>
+    </div>
+  </header>
+
+  <section class="form-section animated-outline">
+    <div class="container">
+      <h2 class="section-title">Candidatura para Staff</h2>
+      <p>Responda com atenção. Os campos são editáveis pela Administração.</p>
+      <% if (typeof error !== 'undefined' && error) { %>
+        <div class="reject-msg"><%= error %></div>
+      <% } %>
+      <form action="/submit" method="post" class="rp-form">
+        <% questions.forEach(function(q){ %>
+          <div class="form-group animated-border">
+            <label for="<%= q.id %>"><%= q.text %></label>
+            <% if (q.id === 'q13') { %>
+              <input type="email" id="<%= q.id %>" name="<%= q.id %>" placeholder="seuemail@exemplo.com" required />
+            <% } else if (q.id === 'q1' || q.id === 'q2') { %>
+              <input type="text" id="<%= q.id %>" name="<%= q.id %>" required />
+            <% } else { %>
+              <textarea id="<%= q.id %>" name="<%= q.id %>" rows="3" required></textarea>
+            <% } %>
+          </div>
+        <% }) %>
+
+        <div class="form-actions">
+          <button type="submit" class="btn-cta">Enviar candidatura</button>
+        </div>
+      </form>
+    </div>
+  </section>
+
+  <footer class="footer">
+    <div class="container">
+      <p>© <%= new Date().getFullYear() %> Comunidade RP</p>
+    </div>
+  </footer>
+  <script src="/js/main.js"></script>
+</body>
+</html>

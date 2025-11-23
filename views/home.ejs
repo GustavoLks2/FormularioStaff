@@ -1,0 +1,183 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Edital Staff - RP</title>
+  <link rel="stylesheet" href="/css/styles.css" />
+</head>
+<body>
+  <% /* Defaults to avoid ReferenceError when variables are missing */ %>
+  <% const hasApp = (typeof hasApplication !== 'undefined' && hasApplication); %>
+  <% const sInfo = (typeof statusInfo !== 'undefined' ? statusInfo : null); %>
+  <% const pct = (typeof percent !== 'undefined' ? percent : 0); %>
+  <% const st = (typeof status !== 'undefined' ? status : null); %>
+  <% const reason = (typeof decision_reason !== 'undefined' ? decision_reason : null); %>
+  <header class="header">
+    <div class="container header-inner">
+      <img class="logo-img" src="/img/tiete.png" alt="Servidor RP" />
+    </div>
+    <div class="container">
+      <nav>
+        <a href="/" class="nav-link">Home</a>
+        <a href="/status" class="nav-link">Verificar Status</a>
+      </nav>
+    </div>
+  </header>
+
+  <section class="hero animated-border">
+    <div class="container">
+      <h2 class="hero-title">Recrutamento de Staff</h2>
+      <p class="hero-subtitle">Apoie nossa comunidade RP com ética, respeito e profissionalismo.</p>
+      <div class="cta-area">
+        <% if (!hasApp) { %>
+          <a href="/form" class="btn-cta">Preencher Formulário</a>
+        <% } else { %>
+          <button class="btn-cta disabled">Formulário já enviado</button>
+        <% } %>
+      </div>
+    </div>
+  </section>
+
+  <section class="about animated-outline">
+    <div class="container">
+      <h3>Sobre o servidor</h3>
+      <p>
+        Somos um servidor de Roleplay dedicado à imersão, narrativa e respeito entre jogadores. Nossos valores incluem
+        honestidade, fair-play e colaboração. Nossa equipe Staff é essencial para manter o ambiente saudável, aplicar regras e apoiar a experiência de todos.
+      </p>
+      <div class="grid">
+        <div class="card animated-border">
+          <h4>
+            <svg class="icon" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+              <path d="M12 2l7 4v6c0 5-7 10-7 10s-7-5-7-10V6l7-4z" stroke="currentColor" stroke-width="1.5"/>
+            </svg>
+            Proposta
+          </h4>
+          <p>Experiência RP autêntica, com foco em histórias e personagens.</p>
+        </div>
+        <div class="card animated-border">
+          <h4>
+            <svg class="icon" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+              <path d="M12 21l-8-6 8-6 8 6-8 6z" stroke="currentColor" stroke-width="1.5"/>
+            </svg>
+            Valores
+          </h4>
+          <p>Respeito, empatia, justiça e comunicação clara.</p>
+        </div>
+        <div class="card animated-border">
+          <h4>
+            <svg class="icon" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+              <path d="M4 6h16M4 12h16M4 18h16" stroke="currentColor" stroke-width="1.5"/>
+            </svg>
+            Regras
+          </h4>
+          <p>Sem metagaming, powergaming e qualquer abuso de mecânica.</p>
+        </div>
+        <div class="card animated-border">
+          <h4>
+            <svg class="icon" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+              <path d="M16 11V7a4 4 0 10-8 0v4M5 11h14v9H5v-9z" stroke="currentColor" stroke-width="1.5"/>
+            </svg>
+            Equipe Staff
+          </h4>
+          <p>Atuação ética, imparcial e orientada às boas práticas do RP.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="status-section animated-outline">
+    <div class="container">
+      <h3>Status da sua candidatura</h3>
+      <% const _has = typeof hasApplication !== 'undefined' ? hasApplication : (typeof hasApp !== 'undefined' ? hasApp : false); %>
+      <% const _label = typeof statusInfo !== 'undefined' ? statusInfo : (typeof sInfo !== 'undefined' ? sInfo : null); %>
+      <% const _status = typeof status !== 'undefined' ? status : (typeof st !== 'undefined' ? st : null); %>
+      <% const _reason = typeof decision_reason !== 'undefined' ? decision_reason : (typeof reason !== 'undefined' ? reason : null); %>
+      <% if (_has && _label) { %>
+        <div class="dashboard animated-border">
+          <div class="status-header">
+            <p class="status-pill">Seu status atual: <span><%= _label %></span></p>
+            <% if (_status === 'recusada' && typeof cooldownMinutesLeft !== 'undefined' && cooldownMinutesLeft > 0) { %>
+              <p class="status-pill cooldown-pill">Novo envio liberado em <%= cooldownMinutesLeft %> min.</p>
+            <% } %>
+          </div>
+
+          <% const stageIdx = (_status === 'aprovada' || _status === 'recusada') ? 3 : (_status === 'pre_aprovado' ? 2 : (_status === 'em_analise' ? 1 : 0)); %>
+          <div id="status-timeline" class="timeline mini timeline-frame" aria-label="Timeline da candidatura">
+            <div class="timeline-track">
+              <div class="timeline-item">
+                <div class="timeline-node <%= stageIdx === 0 ? 'current' : 'done' %>"></div>
+                <div class="timeline-label <%= stageIdx === 0 ? 'current' : 'done' %>">
+                  <svg class="timeline-icon" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+                    <path d="M4 12l6 6L20 8" stroke="currentColor" stroke-width="1.5"/>
+                  </svg>
+                  <span>Candidatura Enviada</span>
+                </div>
+              </div>
+              <div class="timeline-connector <%= stageIdx >= 1 ? '' : 'future' %>"></div>
+              <div class="timeline-item">
+                <div class="timeline-node <%= stageIdx > 1 ? 'done' : (stageIdx === 1 ? 'current' : '') %>"></div>
+                <div class="timeline-label <%= stageIdx > 1 ? 'done' : (stageIdx === 1 ? 'current' : '') %>">
+                  <svg class="timeline-icon" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+                    <path d="M12 5v14M5 12h14" stroke="currentColor" stroke-width="1.5"/>
+                  </svg>
+                  <span>Em Análise</span>
+                </div>
+              </div>
+              <div class="timeline-connector <%= stageIdx >= 2 ? '' : 'future' %>"></div>
+              <div class="timeline-item">
+                <div class="timeline-node <%= stageIdx > 2 ? 'done' : (stageIdx === 2 ? 'current' : '') %>"></div>
+                <div class="timeline-label <%= stageIdx > 2 ? 'done' : (stageIdx === 2 ? 'current' : '') %>">
+                  <svg class="timeline-icon" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+                    <path d="M5 13l4 4L19 7" stroke="currentColor" stroke-width="1.5"/>
+                  </svg>
+                  <span>Pré-Aprovado</span>
+                </div>
+              </div>
+              <div class="timeline-connector <%= stageIdx >= 3 ? '' : 'future' %>"></div>
+              <div class="timeline-item">
+                <div class="timeline-node <%= stageIdx === 3 ? 'current' : '' %> <%= stageIdx > 3 ? 'done' : '' %>"></div>
+                <div class="timeline-label <%= stageIdx === 3 ? 'current' : '' %> <%= stageIdx > 3 ? 'done' : '' %>">
+                  <svg class="timeline-icon" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+                    <path d="M12 3l7 7-7 7-7-7 7-7z" stroke="currentColor" stroke-width="1.5"/>
+                  </svg>
+                  <span><%= _status === 'aprovada' ? 'Aprovado' : (_status === 'recusada' ? 'Reprovado' : 'Resultado Final') %></span>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <% if (_status === 'aprovada') { %>
+            <div class="approve-msg">
+              <strong>Parabéns!</strong> Sua candidatura foi aprovada.
+              <p>Entre em contato via ticket em nosso Discord para prosseguir com o processo.</p>
+            </div>
+          <% } %>
+          <% if (_status === 'pre_aprovado') { %>
+            <div class="approve-msg">
+              <strong>Parabéns!</strong> Sua candidatura foi Pré-aprovada.
+              <p>Entre em contato via ticket em nosso Discord para prosseguir com o processo.</p>
+            </div>
+          <% } %>
+          <% if (_status === 'recusada') { %>
+            <div class="reject-msg">
+              <strong>Motivo da reprovação:</strong> <span class="mono"><%= _reason || 'Não informado' %></span>
+            </div>
+          <% } %>
+        </div>
+      <% } else { %>
+        <p>Envie sua candidatura para acompanhar o progresso.</p>
+      <% } %>
+    </div>
+  </section>
+
+  <footer class="footer">
+    <div class="container">
+      <p>© <%= new Date().getFullYear() %> Comunidade RP — Todos os direitos reservados.</p>
+    </div>
+  </footer>
+
+  <script src="/js/main.js"></script>
+</body>
+</html>

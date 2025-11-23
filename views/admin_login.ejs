@@ -1,0 +1,29 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Admin - Login</title>
+  <link rel="stylesheet" href="/css/styles.css" />
+</head>
+<body>
+  <section class="form-section animated-outline">
+    <div class="container">
+      <img class="logo-img" src="/img/tiete.png" alt="Servidor RP" />
+      <h2 class="section-title">Login Administrativo</h2>
+      <% if (error) { %>
+        <p class="error"><%= error %></p>
+      <% } %>
+      <form action="/admin/login" method="post" class="rp-form">
+        <div class="form-group animated-border">
+          <label for="password">Senha</label>
+          <input type="password" id="password" name="password" required />
+        </div>
+        <div class="form-actions">
+          <button type="submit" class="btn-cta">Entrar</button>
+        </div>
+      </form>
+    </div>
+  </section>
+</body>
+</html>
